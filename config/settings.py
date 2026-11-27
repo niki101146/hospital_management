@@ -6,7 +6,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # For a real deployment set these as environment variables.
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-change-me-before-deploying")
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
-ALLOWED_HOSTS = [h.strip() for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()]
+ALLOWED_HOSTS = [
+    h.strip()
+    for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
+    if h.strip()
+]
 
 # Render sets RENDER_EXTERNAL_HOSTNAME automatically (e.g. my-app.onrender.com).
 _render_host = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
@@ -125,11 +129,17 @@ HOSPITAL = {
     "beds": "150",
     "map_query": "123 Main Road, Your City, India",  # address typed into the Google map on the Contact page
 }
+
+# Prints full error tracebacks to the Render logs.
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "loggers": {
-        "django.request": {"handlers": ["console"], "level": "ERROR", "propagate": False},
+        "django.request": {
+            "handlers": ["console"],
+            "level": "ERROR",
+            "propagate": False,
+        },
     },
 }
